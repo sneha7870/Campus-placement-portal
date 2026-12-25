@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h3>🔔 Your Drive Alerts</h3>
+{% for n in rows %}<div class="card">{{n.message}}</div>{% else %}<p>No alerts yet. New eligible drives will appear here.</p>{% endfor %}
+{% endblock %}
