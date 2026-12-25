@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+{% for d in drives %}<div class="card"><h3>{{d.company}} — {{d.role}}</h3>
+<p>Package: {{d.package_lpa}} LPA · Min CGPA: {{d.min_cgpa}} · Max backlogs: {{d.max_backlogs}} · Deadline: {{d.deadline}}</p>
+{% if student %}{% if d.id in applied %}<p class="ok">✅ Applied</p>
+{% elif eligible(student,d) %}<form method="post" action="/apply/{{d.id}}"><button>Apply</button></form>
+{% else %}<p class="no">❌ Not eligible (CGPA/backlog criteria)</p>{% endif %}
+{% else %}<p><a href="/login">Login to check eligibility</a></p>{% endif %}</div>{% endfor %}
+{% endblock %}
