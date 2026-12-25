@@ -5,7 +5,7 @@ button{background:#6c3df4;color:#fff;border:0;padding:9px 16px;border-radius:8px
 input{display:block;width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 .ok{color:green}.no{color:#c0392b}.flash{background:#fff3cd;padding:10px;border-radius:8px}</style></head>
 <body><h1>🎓 Campus Placement Portal</h1>
-<nav><a href="/">Drives</a> | <a href="/admin/add-drive">Add Drive (Admin)</a> |
+<nav><a href="/">Drives</a> | <a href="/admin/add-drive">Add Drive (Admin)</a> | <a href="/notifications">🔔 Alerts</a> |
 {% if student %} Hi {{student.name}} · <a href="/logout">Logout</a>{% else %}<a href="/login">Login</a> · <a href="/register">Register</a>{% endif %}</nav>
 {% for m in get_flashed_messages() %}<p class="flash">{{m}}</p>{% endfor %}
 {% block content %}{% endblock %}</body></html>
